@@ -9,6 +9,9 @@
 /public/build
 /public/hot
 
+# Imported dashboard template assets
+/resources/images/imagine/
+
 # Vite SSR bundle
 /bootstrap/ssr
 

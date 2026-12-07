@@ -1,0 +1,38 @@
+.catalog-switch {
+    width: 140px;
+    height: 35px;
+    flex-shrink: 0;
+}
+.catalog-switch .toggle-switch__slider::before {
+    bottom: 3.5px;
+}
+.catalog-editor .ck-editor__editable_inline {
+    min-height: 240px;
+}
+.catalog-editor .ck-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+.catalog-editor .ck-content ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+}
+.catalog-editor .ck-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.catalog-editor .ck-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.catalog-editor .ck-content a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+.catalog-editor .ck-content blockquote {
+    border-left: 3px solid #dfe5ef;
+    padding-left: 1rem;
+}
+.catalog-dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}

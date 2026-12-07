@@ -9,8 +9,14 @@ laravel::db::migrations!(fn migrations = "database/migrations");
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_providers(|providers| {
+            providers.add(spatie_permission::service_provider::<User, spatie_permission::Role>());
+        })
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_errors(|errors, _| {
+            errors.dont_flash(["entries"]);
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
@@ -22,6 +28,9 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            middleware.replace(laravel::http::middleware::TrimStrings::except(
+                (0..5).map(|index| format!("entries.{index}.password")),
+            ));
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);

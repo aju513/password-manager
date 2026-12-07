@@ -1,0 +1,29 @@
+.admin-shell .admin-sidenav {
+    left: 0;
+    padding-top: 100px;
+}
+.admin-main {
+    min-height: 100vh;
+    margin-left: 275px;
+    padding: 104px 30px 30px;
+    transition: margin-left 0.3s ease;
+}
+@media (max-width: 767px) {
+    .admin-main {
+        margin-left: 0;
+        padding: 24px 16px;
+    }
+    .admin-shell .admin-sidenav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 94px 16px 20px;
+        box-shadow: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .admin-shell *,
+    .admin-main {
+        transition: none;
+    }
+}
